@@ -7,7 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="https://bailicode.github.io/play/"><strong>在线试玩 ↗</strong></a> ·
+  <a href="https://play.bailicode.com"><strong>在线试玩 ↗</strong></a> ·
+  <a href="https://bailicode.github.io/play/">GitHub Pages 镜像</a> ·
   <a href="https://github.com/bailicode/play">仓库 bailicode/play</a> ·
   <a href="./LICENSE">MIT</a>
 </p>
@@ -140,10 +141,10 @@ URL 也不会大小写敏感出问题。
 
 站点是**从仓库根目录发布**的，所以 `index.html` 就是首页：
 
-| 页面 | 地址 |
-|---|---|
-| 导航页（首页） | `https://bailicode.github.io/play/` |
-| 某个游戏 | `https://bailicode.github.io/play/games/block-game.html` |
+| 页面 | 主站（Cloudflare Pages） | 镜像（GitHub Pages） |
+|---|---|---|
+| 导航页（首页） | `https://play.bailicode.com/` | `https://bailicode.github.io/play/` |
+| 某个游戏 | `https://play.bailicode.com/games/block-game.html` | `https://bailicode.github.io/play/games/block-game.html` |
 
 ---
 

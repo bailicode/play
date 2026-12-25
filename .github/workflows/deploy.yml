@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'games/**'
+      - 'assets/**'
       - 'index.html'
       - 'scan.js'
       - 'robots.txt'
@@ -97,30 +98,35 @@ jobs:
     name: 部署到 Cloudflare Pages
     needs: build
     runs-on: ubuntu-latest
+    environment:
+      name: cloudflare-pages
+      url: https://play.bailicode.com
     env:
       CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: 检查 Cloudflare API Token
-        if: env.CF_TOKEN == ''
+      - name: 检查 Cloudflare Secrets
+        if: env.CF_TOKEN == '' || env.CF_ACCOUNT_ID == ''
         run: |
-          echo "::warning::未配置 CLOUDFLARE_API_TOKEN，已跳过 Cloudflare Pages 部署。请到仓库 Settings -> Secrets and variables -> Actions 添加 CLOUDFLARE_API_TOKEN（权限：Cloudflare Pages Edit），然后重跑本工作流即可。"
+          echo "::warning::未配置 CLOUDFLARE_API_TOKEN 或 CLOUDFLARE_ACCOUNT_ID，已跳过 Cloudflare Pages 部署。请到仓库 Settings -> Secrets and variables -> Actions 添加 CLOUDFLARE_API_TOKEN（权限：Cloudflare Pages Edit）与 CLOUDFLARE_ACCOUNT_ID，然后重跑本工作流即可。"
 
       - name: Checkout
-        if: env.CF_TOKEN != ''
+        if: env.CF_TOKEN != '' && env.CF_ACCOUNT_ID != ''
         uses: actions/checkout@v4
 
       - name: 下载构建产物
-        if: env.CF_TOKEN != ''
+        if: env.CF_TOKEN != '' && env.CF_ACCOUNT_ID != ''
         uses: actions/download-artifact@v4
         with:
           name: site-dist
           path: _site
 
       - name: Deploy to Cloudflare Pages
-        if: env.CF_TOKEN != ''
+        id: cf-deploy
+        if: env.CF_TOKEN != '' && env.CF_ACCOUNT_ID != ''
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy _site --project-name=play --branch=main
+          command: pages deploy _site --project-name=baili-play --branch=main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
