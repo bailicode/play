@@ -15,4 +15,5 @@ _site/
 *.log
 *.tmp
 *.txt
+!robots.txt
 _*.js
